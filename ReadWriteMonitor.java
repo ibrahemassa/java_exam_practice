@@ -1,3 +1,12 @@
+/**
+ * Challenge 5: The Starvation-Free Readers-Writers Lock
+ * * Concept Focus: Shared Variable Synchronization, Indefinite Postponement, and State Tracking.
+ * * Scenario: A shared real-time flight tracking database where multiple users 
+ * read coordinates, but radar updates require exclusive write access.
+ * * Objective: Build a custom ReadWriteMonitor using wait() and notifyAll(). 
+ * Prevent writer starvation by forcing new readers to queue up if a writer 
+ * is currently waiting for access, maintaining strict mutual exclusion.
+ */
 public class  ReadWriteMonitor{
   int readers = 0;
   int waitingWriters = 0;

@@ -1,3 +1,13 @@
+/**
+ * Challenge 2: The Bounded Buffer (Producer-Consumer)
+ * * Concept Focus: Condition Synchronization, wait(), notifyAll(), and Custom Monitors.
+ * * Scenario: A stress recognition system. A chest strap 
+ * acts as a Producer generating heart-rate data, while a processing engine 
+ * acts as a Consumer analyzing that data.
+ * * Objective: Build a thread-safe bounded buffer from scratch without using 
+ * java.util.concurrent. Ensure the producer waits when the buffer is full, 
+ * and the consumer waits when the buffer is empty, avoiding spurious wakeups.
+ */
 import java.util.List;
 import java.util.ArrayList;
 

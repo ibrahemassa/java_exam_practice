@@ -1,3 +1,12 @@
+/**
+ * Challenge 4: System Boot-up (Timing Synchronization)
+ * * Concept Focus: Barrier Synchronization and Custom Latch Implementation.
+ * * Scenario: A core application boot sequence that relies on three independent 
+ * subsystems (Database, ML Model, GPS) initializing in parallel.
+ * * Objective: Implement a pure CountDownLatch that manages a synchronization 
+ * barrier. The main thread must halt execution and wait until all worker 
+ * threads have signaled their completion before proceeding.
+ */
 import java.util.ArrayList;
 import java.util.List;
 

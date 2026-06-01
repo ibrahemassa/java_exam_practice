@@ -1,3 +1,12 @@
+/**
+ * Challenge 1: The Race Condition (Mutual Exclusion)
+ * * Concept Focus: Threads, Runnable, Object Monitors, and Synchronized Blocks.
+ * * Scenario: An AI attendance tracking system where multiple camera nodes (threads) 
+ * are processing video feeds simultaneously. 
+ * * Objective: Prevent a race condition when multiple cameras attempt to increment 
+ * a shared total attendance counter at the exact same millisecond. Enforce 
+ * mutual exclusion to guarantee the final count is perfectly accurate.
+ */
 class SharedAttendanceRecord {
   int totalPresent;
 

@@ -1,3 +1,12 @@
+/**
+ * Challenge 6: The Recovery Block Engine
+ * * Concept Focus: Dynamic Redundancy, Backward Recovery, and Fault Treatment.
+ * * Scenario: A spacecraft navigation calculation requiring high reliability.
+ * * Objective: Create a fault-tolerant executor that attempts a primary algorithm, 
+ * validates the output via an Acceptance Test, and dynamically switches to an 
+ * alternative fallback algorithm if the primary crashes or fails the test. 
+ * Must throw a fatal SystemFailureException only if all redundancies fail.
+ */
 class SystemFailureException extends Exception{
   String message = "";
   public SystemFailureException(int x, int y){

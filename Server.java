@@ -1,3 +1,12 @@
+/**
+ * Challenge 3: Chat Server Fault Tolerance
+ * * Concept Focus: Checked Exceptions, Termination Model, and Graceful Degradation.
+ * * Scenario: A real-time chatting room server handling multiple client connections.
+ * * Objective: Implement the Termination Model using a custom checked exception 
+ * (ClientDisconnectedException). If a client abruptly disconnects, the server 
+ * must catch the fault, isolate the damage, remove the client cleanly, and 
+ * continue running without crashing the main thread (Fail-Soft recovery).
+ */
 import java.util.List;
 import java.util.ArrayList;
 

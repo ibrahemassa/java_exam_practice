@@ -1,5 +1,11 @@
 /**
- * AtomicController
+ * Challenge 7: The Atomic Action Controller
+ * * Concept Focus: Atomic Actions, Entry/Exit Protocols, and Concurrency Boundaries.
+ * * Scenario: A distributed banking transaction requiring three independent roles 
+ * (withdraw, deposit, log) to succeed or fail as a single indivisible unit.
+ * * Objective: Enforce a strict Leaving Protocol. Ensure no thread exits the 
+ * transaction scope until all participating threads have finished their work 
+ * and are explicitly ready to leave, preventing deadlocks during state resets.
  */
 public class AtomicController {
   int finished = 0;
