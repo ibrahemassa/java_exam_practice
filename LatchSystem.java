@@ -48,11 +48,12 @@ public class LatchSystem {
   }
 
 
-  public static Thread createWorkerLatch(long delayMs, CountDownLatch latch) {
+  public static Thread createWorkerLatch(long delayMs, CountDownLatch latch, String name) {
     return new Thread(() -> {
       try {
         Thread.sleep(delayMs);
         latch.countDown();
+        System.out.println("Thread: " + name + " has finished!");
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
       }
