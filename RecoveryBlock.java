@@ -7,17 +7,6 @@
  * alternative fallback algorithm if the primary crashes or fails the test. 
  * Must throw a fatal SystemFailureException only if all redundancies fail.
  */
-class SystemFailureException extends Exception{
-  String message = "";
-  public SystemFailureException(int x, int y){
-    this.message = String.format("Can't compute for inputs x=%d and y=%d", x, y);
-  }
-
-  @Override
-  public String getMessage(){
-    return "System Failure !: "+ message;
-  }
-}
 
 /**
  * RecoveryBlock
@@ -40,7 +29,7 @@ public class RecoveryBlock {
     return false;
   }
 
-  public float runAlgo(int x, int y) throws SystemFailureException {
+  public float DynamicRedundancy(int x, int y) throws SystemFailureException {
     float result;
     try {
       result = primary(x, y);
@@ -65,13 +54,23 @@ public class RecoveryBlock {
   public static void main(String[] args) {
     RecoveryBlock block = new RecoveryBlock();
     try{
-      System.err.println(block.runAlgo(6, 2));
-      System.err.println(block.runAlgo(9, 0));
-      System.err.println(block.runAlgo(9, 2));
+      System.err.println(block.DynamicRedundancy(6, 2));
+      System.err.println(block.DynamicRedundancy(9, 0));
+      System.err.println(block.DynamicRedundancy(9, 2));
     } catch(SystemFailureException e){
       System.out.println(e.getMessage());
     }
   }
-
 }
 
+class SystemFailureException extends Exception{
+  String message = "";
+  public SystemFailureException(int x, int y){
+    this.message = String.format("Can't compute for inputs x=%d and y=%d", x, y);
+  }
+
+  @Override
+  public String getMessage(){
+    return "System Failure !: "+ message;
+  }
+}
